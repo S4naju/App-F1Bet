@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "f1-app",
-    "slug": "f1-app",
+    "name": "f1-palpites",
+    "slug": "f1-palpites",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

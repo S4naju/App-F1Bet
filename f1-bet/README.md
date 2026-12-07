@@ -12,8 +12,8 @@ Antes de cada GP, cada participante registra seu palpite:
 - Pódio (1º, 2º e 3º)
 - Volta mais rápida
 - Piloto do Dia
-- Vencedor da Sprint (nos fins de semana com Sprint)
-- **Nível de confiança** (baixa ×1, média ×1,5, alta ×2)
+- **Fins de semana de Sprint (10 em 2027):** pole da Sprint (definida no Sprint Qualifying, sábado) e os 3 primeiros da Sprint, além da pole e do pódio da corrida (Qualifying de sábado e GP de domingo)
+- **Nível de confiança** (baixa ×1, média ×1,5, alta ×2). A confiança alta é a **★ Ficha Dourada**: cada participante tem só **3 por temporada**
 
 Quando o resultado oficial é lançado, o app apura os palpites e atualiza o **ranking do bolão**.
 
@@ -26,9 +26,33 @@ Quando o resultado oficial é lançado, o app apura os palpites e atualiza o **r
 | Pódio – piloto no pódio, posição errada | 2 (cada) |
 | Volta mais rápida | 3 |
 | Piloto do Dia | 3 |
-| Vencedor da Sprint | 3 |
+| Pole da Sprint (Sprint Qualifying) | 3 |
+| Pódio da Sprint – posição exata | 3 (cada) |
+| Pódio da Sprint – piloto no pódio, posição errada | 1 (cada) |
 
-O total base é multiplicado pela confiança. Com confiança **alta**, quem faz menos de 5 pontos base perde 3 pontos (risco calculado).
+O total base é multiplicado pela confiança. Com a **Ficha Dourada** (×2), quem faz menos de 5 pontos base perde 3 pontos (risco calculado). O limite de 3 fichas por temporada é validado no app.
+
+## Diferenciais
+
+- **Escuderia favorita:** escolhida no cadastro e editável no Perfil. A cor da equipe vira a cor de destaque do app (botões, abas, barras) e aparece no ranking.
+- **Ficha Dourada:** contador de fichas restantes no Início e no Perfil, com bloqueio ao acabar.
+- **Seletor de piloto:** busca por nome, sigla ou equipe (sem diferenciar acentos) e filtro por equipe. Escolher um piloto que já está no pódio troca as posições dos dois.
+- **Pódio visual** (2º – 1º – 3º) nos cartões de palpite, com a cor da equipe de cada piloto.
+- **Calendário** com barra de progresso da temporada e filtros (Todos, Abertos, Palpitados, Apurados).
+- **Modo apresentação:** na tela de resultado oficial, botões para preencher um resultado aleatório ou copiar o seu palpite (acerto total), para mostrar a apuração e o ranking ao vivo.
+- **Notificações** no tom "Box, Box!".
+
+- **Ícones do Google (Material Icons)** em abas, botões, listas e formulários. Catálogo: https://fonts.google.com/icons
+- **Bandeira de cada país** (imagem) e **traçado do circuito** nos cartões e na tela de cada GP. A bandeira usa o emoji como reserva se estiver sem internet.
+
+### Como adicionar as imagens dos circuitos
+
+1. Salve a imagem em `assets/circuits/<nome>.png` (jpg e webp também funcionam). O nome do arquivo é o `slug` do GP:
+   `bahrein`, `arabia-saudita`, `australia`, `japao`, `china`, `miami`, `canada`, `monaco`, `portugal`, `gra-bretanha`, `austria`, `belgica`, `hungria`, `italia`, `espanha`, `azerbaijao`, `turquia`, `singapura`, `estados-unidos`, `mexico`, `brasil`, `las-vegas`, `catar`, `abu-dhabi`.
+2. Rode `node scripts/generate-circuits.js`. Ele atualiza `src/data/circuitImages.ts`.
+3. Reinicie com `npx expo start -c`.
+
+Já incluído: `abu-dhabi.png`.
 
 ## Funcionalidades (requisitos do trabalho)
 
@@ -40,6 +64,7 @@ O total base é multiplicado pela confiança. Com confiança **alta**, quem faz 
 | Proteção de rotas e logout | `src/app/(app)/_layout.tsx` (`Redirect`) e tela Perfil |
 | Navegação (Stack + Tabs) | `(auth)` e `(app)` em Stack; `(tabs)` com 5 abas; detalhes em Stack |
 | Estado global | Context API: `AuthContext` e `PalpitesContext` |
+| Hooks próprios | `useRanking`, `useAccent`, `useGoldenChips` |
 | CRUD completo | Palpites: criar, listar, editar e excluir (`palpiteService.ts`) |
 | Loading e tratamento de erros | `Loading`, `ErrorBanner`, `try/catch` nos serviços e telas |
 | Recursos nativos | `expo-image-picker` (foto de perfil), `expo-notifications` (lembrete do GP), `expo-haptics` |
@@ -69,7 +94,7 @@ src/
   constants/      tema
   contexts/       AuthContext, PalpitesContext
   data/           equipes, pilotos e calendário 2027
-  hooks/          useRanking
+  hooks/          useRanking, useAccent, useGoldenChips
   services/       auth, palpites, pontuação, notificações, storage
   types/          tipos TypeScript
   utils/          helpers e validação de formulário
@@ -93,11 +118,13 @@ npx create-expo-app@latest f1-palpites
 cd f1-palpites
 npm run reset-project          # limpa os arquivos de exemplo
 # copie a pasta src/ deste repositório para dentro do projeto (substituindo a src/ criada)
-npx expo install @react-native-async-storage/async-storage expo-crypto expo-notifications expo-image-picker expo-haptics
-npx expo start
+npx expo install @expo/vector-icons @react-native-async-storage/async-storage expo-crypto expo-notifications expo-image-picker expo-haptics
+npx expo start -c
 ```
 
 O `tsconfig.json` do template precisa ter o atalho `"@/*": ["./src/*"]` (já vem configurado nos templates atuais).
+
+Copie também as pastas `assets/circuits/` e `scripts/` para a raiz do projeto.
 
 ## Credenciais de teste
 
@@ -113,8 +140,8 @@ Amigos de exemplo (mesma senha): `ana@f1.com`, `bruno@f1.com`, `carla@f1.com`. E
 2. Calendário → abrir o GP do Bahrein → preencher e salvar o palpite (haptics).
 3. Ativar o lembrete e usar **Testar notificação (5 s)**.
 4. Aba Palpites → editar e excluir.
-5. Lançar o **resultado oficial** do GP → ver os pontos no detalhe do palpite e o **Ranking** atualizado.
-6. Perfil → trocar foto (câmera/galeria).
+5. Lançar o **resultado oficial** do GP (use o *Modo apresentação*) → ver os pontos no detalhe do palpite e o **Ranking** atualizado.
+6. Perfil → trocar foto (câmera/galeria) e escuderia favorita (o app muda de cor).
 7. Fechar e reabrir o app: a sessão continua ativa.
 8. Sair da conta.
 

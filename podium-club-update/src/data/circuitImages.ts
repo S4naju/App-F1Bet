@@ -1,0 +1,58 @@
+// ARQUIVO GERADO por scripts/generate-circuits.js — não edite à mão.
+// Para adicionar um circuito: salve a imagem em assets/circuits/<slug>.png e rode:
+//   node scripts/generate-circuits.js
+import { ImageSourcePropType } from 'react-native';
+
+export const CIRCUIT_IMAGES: Record<string, ImageSourcePropType> = {
+  'abu-dhabi': require('../../assets/circuits/abu-dhabi.png'),
+  'arabia-saudita': require('../../assets/circuits/arabia-saudita.png'),
+  'australia': require('../../assets/circuits/australia.png'),
+  'austria': require('../../assets/circuits/austria.png'),
+  'azerbaijao': require('../../assets/circuits/azerbaijao.png'),
+  'bahrein': require('../../assets/circuits/bahrein.png'),
+  'belgica': require('../../assets/circuits/belgica.png'),
+  'brasil': require('../../assets/circuits/brasil.png'),
+  'canada': require('../../assets/circuits/canada.png'),
+  'catar': require('../../assets/circuits/catar.png'),
+  'china': require('../../assets/circuits/china.png'),
+  'espanha': require('../../assets/circuits/espanha.png'),
+  'estados-unidos': require('../../assets/circuits/estados-unidos.png'),
+  'gra-bretanha': require('../../assets/circuits/gra-bretanha.png'),
+  'hungria': require('../../assets/circuits/hungria.png'),
+  'italia': require('../../assets/circuits/italia.png'),
+  'japao': require('../../assets/circuits/japao.png'),
+  'las-vegas': require('../../assets/circuits/las-vegas.png'),
+  'mexico': require('../../assets/circuits/mexico.png'),
+  'miami': require('../../assets/circuits/miami.png'),
+  'monaco': require('../../assets/circuits/monaco.png'),
+  'portugal': require('../../assets/circuits/portugal.png'),
+  'singapura': require('../../assets/circuits/singapura.png'),
+  'turquia': require('../../assets/circuits/turquia.png'),
+};
+
+export const CIRCUIT_LINES: Record<string, ImageSourcePropType> = {
+  'abu-dhabi': require('../../assets/circuits/abu-dhabi-line.png'),
+  'arabia-saudita': require('../../assets/circuits/arabia-saudita-line.png'),
+  'australia': require('../../assets/circuits/australia-line.png'),
+  'austria': require('../../assets/circuits/austria-line.png'),
+  'azerbaijao': require('../../assets/circuits/azerbaijao-line.png'),
+  'bahrein': require('../../assets/circuits/bahrein-line.png'),
+  'belgica': require('../../assets/circuits/belgica-line.png'),
+  'brasil': require('../../assets/circuits/brasil-line.png'),
+  'canada': require('../../assets/circuits/canada-line.png'),
+  'catar': require('../../assets/circuits/catar-line.png'),
+  'china': require('../../assets/circuits/china-line.png'),
+  'espanha': require('../../assets/circuits/espanha-line.png'),
+  'estados-unidos': require('../../assets/circuits/estados-unidos-line.png'),
+  'gra-bretanha': require('../../assets/circuits/gra-bretanha-line.png'),
+  'hungria': require('../../assets/circuits/hungria-line.png'),
+  'italia': require('../../assets/circuits/italia-line.png'),
+  'japao': require('../../assets/circuits/japao-line.png'),
+  'las-vegas': require('../../assets/circuits/las-vegas-line.png'),
+  'mexico': require('../../assets/circuits/mexico-line.png'),
+  'miami': require('../../assets/circuits/miami-line.png'),
+  'monaco': require('../../assets/circuits/monaco-line.png'),
+  'portugal': require('../../assets/circuits/portugal-line.png'),
+  'singapura': require('../../assets/circuits/singapura-line.png'),
+  'turquia': require('../../assets/circuits/turquia-line.png'),
+};

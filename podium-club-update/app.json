@@ -32,7 +32,7 @@
         {
           "backgroundColor": "#15151E",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 160
+          "imageWidth": 220
         }
       ],
       "expo-status-bar",

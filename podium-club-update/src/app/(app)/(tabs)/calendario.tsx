@@ -5,6 +5,8 @@ import { FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from
 import { EmptyState } from '@/components/Feedback';
 import { GpCard } from '@/components/GpCard';
 import { Screen } from '@/components/Screen';
+import { ScreenTitle } from '@/components/ScreenTitle';
+import { tap } from '@/utils/helpers';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePalpites } from '@/contexts/PalpitesContext';
@@ -58,8 +60,12 @@ export default function CalendarScreen() {
         contentContainerStyle={styles.content}
         ListHeaderComponent={
           <View style={{ marginBottom: 12 }}>
-            <Text style={styles.title}>Calendário 2027</Text>
-            <Text style={styles.sub}>24 GPs · 10 com Sprint. Toque em um GP para palpitar.</Text>
+            <ScreenTitle
+              kicker="24 GPs · 10 Sprints"
+              icon="event"
+              title="Calendário 2027"
+              subtitle="Toque em um GP para palpitar."
+            />
 
             <View style={styles.progressRow}>
               <Text style={styles.progressLabel}>Palpites da temporada</Text>
@@ -77,7 +83,12 @@ export default function CalendarScreen() {
                 return (
                   <Pressable
                     key={f.key}
-                    onPress={() => setFilter(f.key)}
+                    onPress={() => {
+                      tap();
+                      setFilter(f.key);
+                    }}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: active }}
                     style={[styles.chip, active && { backgroundColor: accent, borderColor: accent }]}
                   >
                     <Text style={[styles.chipText, active && { color: onAccent }]}>{f.label}</Text>
@@ -106,12 +117,17 @@ export default function CalendarScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 32 },
-  title: { color: colors.text, fontSize: 26, fontWeight: '900' },
-  sub: { color: colors.muted, fontSize: 13, marginTop: 2, marginBottom: 14 },
   progressRow: { flexDirection: 'row', justifyContent: 'space-between' },
   progressLabel: { color: colors.muted, fontSize: 12, fontWeight: '700' },
   progressValue: { color: colors.text, fontSize: 12, fontWeight: '800' },
-  track: { height: 6, backgroundColor: colors.cardAlt, borderRadius: 99, marginTop: 6, marginBottom: 12, overflow: 'hidden' },
+  track: {
+    height: 6,
+    backgroundColor: colors.cardAlt,
+    borderRadius: 99,
+    marginTop: 6,
+    marginBottom: 12,
+    overflow: 'hidden',
+  },
   fill: { height: '100%', borderRadius: 99 },
   filters: { flexDirection: 'row', gap: 6, flexWrap: 'wrap' },
   chip: {

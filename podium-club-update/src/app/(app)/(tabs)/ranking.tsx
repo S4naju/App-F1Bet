@@ -5,15 +5,15 @@ import { Avatar } from '@/components/Avatar';
 import { ErrorBanner, Loading } from '@/components/Feedback';
 import { RulesCard } from '@/components/RulesCard';
 import { Screen } from '@/components/Screen';
-import { colors, radius } from '@/constants/theme';
+import { colors, MEDAL_COLORS, radius } from '@/constants/theme';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePalpites } from '@/contexts/PalpitesContext';
 import { getTeam } from '@/data/f1';
 import { useAccent } from '@/hooks/useAccent';
 import { useRanking } from '@/hooks/useRanking';
 import { Icon } from '@/components/Icon';
-
-const MEDAL_COLORS = ['#F5C518', '#C0C0C0', '#CD7F32'];
+import { RankingPodium } from '@/components/RankingPodium';
+import { ScreenTitle } from '@/components/ScreenTitle';
 
 export default function RankingScreen() {
   const { user } = useAuth();
@@ -45,9 +45,14 @@ export default function RankingScreen() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={accent} />}
         ListHeaderComponent={
           <View>
-            <Text style={styles.title}>Ranking do bolão</Text>
-            <Text style={styles.sub}>Os pontos entram quando o resultado oficial do GP é lançado.</Text>
+            <ScreenTitle
+              kicker="Classificação"
+              icon="leaderboard"
+              title="Ranking do bolão"
+              subtitle="Os pontos entram quando o resultado oficial do GP é lançado."
+            />
             {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
+            <RankingPodium rows={ranking} myId={user?.id} />
             <RulesCard />
           </View>
         }
@@ -91,8 +96,6 @@ export default function RankingScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 32 },
-  title: { color: colors.text, fontSize: 26, fontWeight: '900' },
-  sub: { color: colors.muted, fontSize: 13, marginTop: 2, marginBottom: 14 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -5,6 +5,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
+import { ScreenTitle } from '@/components/ScreenTitle';
 import { TeamPicker } from '@/components/TeamPicker';
 import { colors, radius } from '@/constants/theme';
 import { useAuth } from '@/contexts/AuthContext';
@@ -68,6 +69,24 @@ export default function ProfileScreen() {
     ]);
   }
 
+  function confirmSignOut() {
+    Alert.alert('Sair da conta', 'Deseja mesmo encerrar a sessão neste aparelho?', [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Sair',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await signOut();
+          } catch (e) {
+            warning();
+            Alert.alert('Erro', e instanceof Error ? e.message : 'Não foi possível sair.');
+          }
+        },
+      },
+    ]);
+  }
+
   function confirmReset() {
     Alert.alert(
       'Restaurar dados de demonstração',
@@ -87,7 +106,7 @@ export default function ProfileScreen() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>Perfil</Text>
+        <ScreenTitle kicker="Sua conta" icon="person" title="Perfil" />
 
         <View style={[styles.profile, { borderTopColor: accent }]}>
           <Pressable onPress={changePhoto} disabled={busy}>
@@ -112,7 +131,10 @@ export default function ProfileScreen() {
               <Text style={styles.statLabel}>Palpites</Text>
             </View>
             <View style={styles.statBox}>
-              <View style={styles.starRow}><Icon name="star" size={20} color={colors.yellow} /><Text style={styles.statValue}>{golden.left}</Text></View>
+              <View style={styles.starRow}>
+                <Icon name="star" size={20} color={colors.yellow} />
+                <Text style={styles.statValue}>{golden.left}</Text>
+              </View>
               <Text style={styles.statLabel}>Fichas restantes</Text>
             </View>
           </View>
@@ -123,7 +145,7 @@ export default function ProfileScreen() {
         <View style={styles.actions}>
           <Button title="Alterar foto" icon="photo-camera" variant="secondary" onPress={changePhoto} loading={busy} />
           <Button title="Restaurar dados de demonstração" icon="restore" variant="ghost" onPress={confirmReset} />
-          <Button title="Sair da conta" icon="logout" variant="danger" onPress={signOut} />
+          <Button title="Sair da conta" icon="logout" variant="danger" onPress={confirmSignOut} />
         </View>
       </ScrollView>
     </Screen>
@@ -132,7 +154,6 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 32 },
-  title: { color: colors.text, fontSize: 26, fontWeight: '900', marginBottom: 16 },
   profile: {
     alignItems: 'center',
     backgroundColor: colors.card,

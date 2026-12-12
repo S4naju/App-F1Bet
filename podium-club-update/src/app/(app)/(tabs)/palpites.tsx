@@ -6,6 +6,7 @@ import { Button } from '@/components/Button';
 import { EmptyState, ErrorBanner, Loading } from '@/components/Feedback';
 import { PodiumView } from '@/components/PodiumView';
 import { Screen } from '@/components/Screen';
+import { ScreenTitle } from '@/components/ScreenTitle';
 import { colors, radius } from '@/constants/theme';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePalpites } from '@/contexts/PalpitesContext';
@@ -88,7 +89,12 @@ export default function MyPalpitesScreen() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={accent} />}
         ListHeaderComponent={
           <View style={{ marginBottom: 8 }}>
-            <Text style={styles.title}>Meus palpites</Text>
+            <ScreenTitle
+              kicker="Seus palpites"
+              icon="assignment-turned-in"
+              title="Meus palpites"
+              subtitle="Edite ou exclua enquanto o GP estiver aberto."
+            />
             {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
           </View>
         }
@@ -109,7 +115,7 @@ export default function MyPalpitesScreen() {
           const locked = (gp ? isLocked(gp) : false) || !!result;
           const golden = item.confidence === 3;
           return (
-            <View style={styles.card}>
+            <View style={[styles.card, { borderLeftColor: score ? colors.green : golden ? colors.yellow : accent }]}>
               <View style={styles.cardHeader}>
                 <View style={styles.gpTitle}>
                   {gp ? <Flag code={gp.code} emoji={gp.flag} width={28} /> : null}
@@ -138,10 +144,7 @@ export default function MyPalpitesScreen() {
 
               {item.sprintPodium ? (
                 <>
-                  <PodiumView
-                    podium={item.sprintPodium}
-                    title={`Sprint · pole ${code(item.sprintPole ?? '')}`}
-                  />
+                  <PodiumView podium={item.sprintPodium} title={`Sprint · pole ${code(item.sprintPole ?? '')}`} />
                   <PodiumView podium={item.podium} title={`Corrida · pole ${code(item.pole)}`} />
                 </>
               ) : (
@@ -163,9 +166,7 @@ export default function MyPalpitesScreen() {
                   {code(result.podium[2])} · Pole {code(result.pole)}
                 </Text>
               ) : null}
-              <Text style={styles.updated}>
-                Atualizado em {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
-              </Text>
+              <Text style={styles.updated}>Atualizado em {new Date(item.updatedAt).toLocaleDateString('pt-BR')}</Text>
 
               <View style={styles.actions}>
                 <View style={{ flex: 1 }}>
@@ -198,9 +199,23 @@ export default function MyPalpitesScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 32, flexGrow: 1 },
-  title: { color: colors.text, fontSize: 26, fontWeight: '900', marginBottom: 8 },
-  section: { color: colors.muted, fontSize: 13, fontWeight: '800', marginTop: 12, marginBottom: 8, textTransform: 'uppercase' },
-  card: { backgroundColor: colors.card, borderRadius: radius, padding: 14, marginBottom: 10 },
+  section: {
+    color: colors.muted,
+    fontSize: 13,
+    fontWeight: '800',
+    marginTop: 12,
+    marginBottom: 8,
+    textTransform: 'uppercase',
+  },
+  card: {
+    backgroundColor: colors.card,
+    borderRadius: radius,
+    padding: 14,
+    marginBottom: 10,
+    borderLeftWidth: 4,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   gpTitle: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
   tagRow: { flexDirection: 'row', alignItems: 'center', gap: 3 },

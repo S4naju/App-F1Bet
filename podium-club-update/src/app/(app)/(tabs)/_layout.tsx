@@ -20,7 +20,9 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: accent,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border },
+        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border, borderTopWidth: 1 },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
+        tabBarHideOnKeyboard: true,
         sceneStyle: { backgroundColor: colors.bg },
       }}
     >

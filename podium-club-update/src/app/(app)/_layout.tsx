@@ -7,7 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 // Proteção de rotas: sem sessão, nenhuma tela interna é acessível.
 export default function AppLayout() {
   const { user, loading } = useAuth();
-  if (loading) return <Loading />;
+  if (loading) return <Loading brand message="Ligando os motores..." />;
   if (!user) return <Redirect href="/login" />;
 
   return (
@@ -15,7 +15,9 @@ export default function AppLayout() {
       screenOptions={{
         headerStyle: { backgroundColor: colors.bg },
         headerTintColor: colors.text,
-        headerTitleStyle: { fontWeight: '700' },
+        headerTitleStyle: { fontWeight: '800' },
+        headerShadowVisible: false,
+        headerBackButtonDisplayMode: 'minimal',
         contentStyle: { backgroundColor: colors.bg },
       }}
     >

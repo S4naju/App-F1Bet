@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BrandLogo } from '@/components/BrandLogo';
 import { Button } from '@/components/Button';
 import { ErrorBanner } from '@/components/Feedback';
 import { TeamPicker } from '@/components/TeamPicker';
@@ -52,19 +53,27 @@ export default function RegisterScreen() {
 
   return (
     <SafeAreaView style={styles.root}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      >
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          <BrandLogo size={52} />
           <Text style={styles.title}>Criar conta</Text>
           <Text style={styles.subtitle}>Entre no bolão e comece a palpitar.</Text>
 
           {formError ? <ErrorBanner message={formError} /> : null}
 
-          <TextField label="Nome" value={name} onChangeText={setName} error={errors.name} placeholder="Seu nome" />
+          <TextField
+            label="Nome"
+            icon="person-outline"
+            autoComplete="name"
+            value={name}
+            onChangeText={setName}
+            error={errors.name}
+            placeholder="Seu nome"
+          />
           <TextField
             label="E-mail"
+            icon="mail-outline"
+            autoComplete="email"
             value={email}
             onChangeText={setEmail}
             error={errors.email}
@@ -74,6 +83,7 @@ export default function RegisterScreen() {
           />
           <TextField
             label="Senha"
+            icon="lock-outline"
             value={password}
             onChangeText={setPassword}
             error={errors.password}
@@ -83,6 +93,7 @@ export default function RegisterScreen() {
           />
           <TextField
             label="Confirmar senha"
+            icon="lock-reset"
             value={confirm}
             onChangeText={setConfirm}
             error={errors.confirm}
@@ -94,7 +105,7 @@ export default function RegisterScreen() {
 
           <TeamPicker value={teamId} onChange={setTeamId} label="Escolha sua escuderia" />
 
-          <Button title="Cadastrar" onPress={handleRegister} loading={loading} />
+          <Button title="Cadastrar" icon="how-to-reg" onPress={handleRegister} loading={loading} />
 
           <Link href="/login" style={styles.link}>
             Já tem conta? <Text style={{ color: colors.red }}>Entrar</Text>
@@ -108,7 +119,7 @@ export default function RegisterScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 24, flexGrow: 1, justifyContent: 'center' },
-  title: { color: colors.text, fontSize: 28, fontWeight: '900' },
+  title: { color: colors.text, fontSize: 28, fontWeight: '900', marginTop: 20 },
   subtitle: { color: colors.muted, fontSize: 14, marginTop: 6, marginBottom: 24 },
   link: { color: colors.muted, textAlign: 'center', marginTop: 18, fontSize: 14 },
 });

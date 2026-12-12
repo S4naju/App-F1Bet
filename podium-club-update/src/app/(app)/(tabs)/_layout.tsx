@@ -30,7 +30,7 @@ export default function TabsLayout() {
           name={s.name}
           options={{
             title: s.title,
-            tabBarIcon: ({ color, size }) => <Icon name={s.icon} size={size} color={color} />,
+            tabBarIcon: ({ color, size }) => <Icon name={s.icon} size={size} color={String(color)} />,
           }}
         />
       ))}

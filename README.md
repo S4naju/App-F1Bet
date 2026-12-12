@@ -1,4 +1,4 @@
-<img src="podium-club-update/assets/images/icon.png" width="96" alt="Ícone do Podium Club" />
+<img src="assets/images/icon.png" width="96" alt="Ícone do Podium Club" />
 
 # 🏆 Podium Club
 
@@ -45,15 +45,15 @@ O total base é multiplicado pela confiança. Com a **Ficha Dourada** (×2), que
 - **Notificações** no tom "Box, Box!".
 
 - **Ícones do Google (Material Icons)** em abas, botões, listas e formulários. Catálogo: https://fonts.google.com/icons
-- **Ícone do app** feito com o símbolo `sports_score` (bandeira quadriculada) do Google Material Symbols, com ícone adaptativo no Android e tela de abertura (splash). Os desenhos de origem estão em `podium-club-update/assets/branding/`.
+- **Ícone do app** feito com o símbolo `sports_score` (bandeira quadriculada) do Google Material Symbols, com ícone adaptativo no Android e tela de abertura (splash). Os desenhos de origem estão em `assets/branding/`.
 - **Visual F1:** cabeçalho com faixas de velocidade, detalhes de bandeira quadriculada, pódio do ranking e campos com ícone que acendem na cor da sua escuderia.
 - **Bandeira de cada país** (imagem) e **traçado dos 24 circuitos** (mapa colorido na tela do GP, traçado branco nos cartões do calendário, no estilo do site da F1). A bandeira usa o emoji como reserva se estiver sem internet.
 
 ### Como trocar/adicionar imagens dos circuitos
 
-1. Salve a imagem em `podium-club-update/assets/circuits/<nome>.png` (jpg e webp também funcionam). O nome do arquivo é o `slug` do GP:
+1. Salve a imagem em `assets/circuits/<nome>.png` (jpg e webp também funcionam). O nome do arquivo é o `slug` do GP:
    `bahrein`, `arabia-saudita`, `australia`, `japao`, `china`, `miami`, `canada`, `monaco`, `portugal`, `gra-bretanha`, `austria`, `belgica`, `hungria`, `italia`, `espanha`, `azerbaijao`, `turquia`, `singapura`, `estados-unidos`, `mexico`, `brasil`, `las-vegas`, `catar`, `abu-dhabi`.
-2. Dentro de `podium-club-update/`, rode `node scripts/generate-circuits.js`. Ele atualiza `src/data/circuitImages.ts`.
+2. Na raiz do projeto, rode `node scripts/generate-circuits.js`. Ele atualiza `src/data/circuitImages.ts`.
 3. Reinicie com `npx expo start -c`.
 
 Já incluídos: os 24 circuitos (mapa colorido e traçado em linha).
@@ -87,8 +87,6 @@ Já incluídos: os 24 circuitos (mapa colorido e traçado em linha).
 
 ## Estrutura
 
-O app fica na pasta `podium-club-update/`:
-
 ```
 assets/           ícone, splash, ícone adaptativo e traçados dos circuitos
 src/
@@ -114,7 +112,7 @@ Pré-requisitos: Node.js 20+ e o app **Expo Go** atualizado no celular (mesma re
 
 ```bash
 git clone https://github.com/S4naju/App-F1Bet.git
-cd App-F1Bet/podium-club-update
+cd App-F1Bet
 npm install
 npx expo start
 ```

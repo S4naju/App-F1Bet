@@ -1,12 +1,19 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { BrandLogo } from '@/components/BrandLogo';
 import { Button } from '@/components/Button';
 import { Icon, IconName } from '@/components/Icon';
 import { colors, radius } from '@/constants/theme';
 
-export function Loading({ message }: { message?: string }) {
+/** Indicador de carregamento. Com `brand`, mostra o logo (tela de abertura). */
+export function Loading({ message, brand }: { message?: string; brand?: boolean }) {
   return (
     <View style={styles.center}>
+      {brand ? (
+        <View style={{ marginBottom: 12 }}>
+          <BrandLogo size={88} showName={false} />
+        </View>
+      ) : null}
       <ActivityIndicator size="large" color={colors.red} />
       {message ? <Text style={styles.muted}>{message}</Text> : null}
     </View>

@@ -33,6 +33,7 @@ import {
   validatePrediction,
 } from '@/utils/predictionForm';
 import { GpHeader } from '@/components/GpHeader';
+import { OthersPalpites } from '@/components/OthersPalpites';
 import { Icon } from '@/components/Icon';
 
 export default function GpScreen() {
@@ -232,6 +233,8 @@ export default function GpScreen() {
               onPress={() => router.push({ pathname: '/resultado/[round]', params: { round: String(gp.round) } })}
             />
           </View>
+
+          {user ? <OthersPalpites gp={gp} currentUserId={user.id} revealed={locked} /> : null}
         </ScrollView>
       </KeyboardAvoidingView>
     </Screen>

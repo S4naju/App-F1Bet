@@ -40,6 +40,7 @@ O total base é multiplicado pela confiança. Com a **Ficha Dourada** (×2), que
 - **Pódio visual** (2º – 1º – 3º) nos cartões de palpite, com a cor da equipe de cada piloto.
 - **Calendário** com barra de progresso da temporada e filtros (Todos, Abertos, Palpitados, Apurados).
 - **Modo apresentação:** na tela de resultado oficial, botões para preencher um resultado aleatório ou copiar o seu palpite (acerto total), para mostrar a apuração e o ranking ao vivo.
+- **Modo demonstração (data simulada):** como o calendário é o de 2027, o Perfil tem uma chave que faz o app usar uma data simulada na véspera do próximo GP (aviso no Início). O botão **Simular corrida** lança um resultado para esse GP, avança a data para depois da corrida e abre o detalhe com a pontuação. A data simulada fica salva no aparelho; o calendário real não é alterado.
 - **Notificações** no tom "Box, Box!".
 
 - **Ícones do Google (Material Icons)** em abas, botões, listas e formulários. Catálogo: https://fonts.google.com/icons
@@ -92,10 +93,10 @@ src/
       resultado/  lançamento do resultado oficial
   components/     Button, TextField, DriverSelect, GpCard, ...
   constants/      tema
-  contexts/       AuthContext, PalpitesContext
+  contexts/       AuthContext, PalpitesContext, ClockContext (data real ou simulada)
   data/           equipes, pilotos e calendário 2027
   hooks/          useRanking, useAccent, useGoldenChips
-  services/       auth, palpites, pontuação, notificações, storage
+  services/       auth, palpites, pontuação, notificações, storage, demoClock
   types/          tipos TypeScript
   utils/          helpers e validação de formulário
 ```
@@ -136,11 +137,11 @@ Amigos de exemplo (mesma senha): `ana@f1.com`, `bruno@f1.com`, `carla@f1.com`. E
 
 ## Roteiro de demonstração
 
-1. Login com a conta de teste.
+1. Login com a conta de teste. Perfil → ligar o **Modo demonstração** (o app passa a estar na véspera do GP do Bahrein).
 2. Calendário → abrir o GP do Bahrein → preencher e salvar o palpite (haptics).
 3. Ativar o lembrete e usar **Testar notificação (5 s)**.
 4. Aba Palpites → editar e excluir.
-5. Lançar o **resultado oficial** do GP (use o *Modo apresentação*) → ver os pontos no detalhe do palpite e o **Ranking** atualizado.
+5. Perfil → **Simular corrida: GP Bahrein** → ver os pontos no detalhe do palpite e o **Ranking** atualizado (o resultado pode ser editado em *Editar resultado oficial*, que tem o *Modo apresentação* para copiar o seu palpite).
 6. Perfil → trocar foto (câmera/galeria) e escuderia favorita (o app muda de cor).
 7. Fechar e reabrir o app: a sessão continua ativa.
 8. Sair da conta.

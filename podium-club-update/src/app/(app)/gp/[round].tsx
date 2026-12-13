@@ -10,6 +10,7 @@ import { ScoreBreakdown } from '@/components/ScoreBreakdown';
 import { Screen } from '@/components/Screen';
 import { colors, radius } from '@/constants/theme';
 import { useAuth } from '@/contexts/AuthContext';
+import { useClock } from '@/contexts/ClockContext';
 import { usePalpites } from '@/contexts/PalpitesContext';
 import { formatRange, getGp, isLocked } from '@/data/f1';
 import {
@@ -39,11 +40,12 @@ export default function GpScreen() {
   const router = useRouter();
   const { user } = useAuth();
   const { palpites, results, savePalpite, removePalpite } = usePalpites();
+  const { now } = useClock();
 
   const gp = getGp(Number(round));
   const existing = palpites.find((p) => p.userId === user?.id && p.round === gp?.round);
   const result = gp ? results[gp.round] : undefined;
-  const locked = gp ? isLocked(gp) || !!result : true;
+  const locked = gp ? isLocked(gp, now()) || !!result : true;
   const { left: goldenLeft } = useGoldenChips(existing?.id);
   const { accent } = useAccent();
 

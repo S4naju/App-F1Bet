@@ -7,6 +7,7 @@ import { GpCard } from '@/components/GpCard';
 import { Screen } from '@/components/Screen';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/AuthContext';
+import { useClock } from '@/contexts/ClockContext';
 import { usePalpites } from '@/contexts/PalpitesContext';
 import { CALENDAR, isLocked } from '@/data/f1';
 import { useAccent } from '@/hooks/useAccent';
@@ -26,6 +27,7 @@ export default function CalendarScreen() {
   const { user } = useAuth();
   const { accent, onAccent } = useAccent();
   const { palpites, results } = usePalpites();
+  const { now } = useClock();
   const [filter, setFilter] = useState<Filter>('all');
 
   // Grade responsiva: 1 coluna no celular, 2 em tablet, 3 em telas largas (como no site da F1)
@@ -39,9 +41,10 @@ export default function CalendarScreen() {
   const hasPalpite = (round: number) => mine.some((p) => p.round === round);
   const progress = Math.round((mine.length / CALENDAR.length) * 100);
 
+  const today = now();
   const data = CALENDAR.filter((gp) => {
     const done = !!results[gp.round];
-    if (filter === 'open') return !done && !hasPalpite(gp.round) && !isLocked(gp);
+    if (filter === 'open') return !done && !hasPalpite(gp.round) && !isLocked(gp, today);
     if (filter === 'mine') return hasPalpite(gp.round);
     if (filter === 'done') return done;
     return true;
@@ -95,7 +98,7 @@ export default function CalendarScreen() {
           <GpCard
             gp={item}
             width={cardW}
-            status={gpStatus(item, hasPalpite(item.round), !!results[item.round])}
+            status={gpStatus(item, hasPalpite(item.round), !!results[item.round], today)}
             onPress={() => router.push({ pathname: '/gp/[round]', params: { round: String(item.round) } })}
           />
         )}

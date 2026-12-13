@@ -7,12 +7,14 @@ import { EmptyState, ErrorBanner, Loading } from '@/components/Feedback';
 import { Screen } from '@/components/Screen';
 import { colors, radius } from '@/constants/theme';
 import { useAuth } from '@/contexts/AuthContext';
+import { useClock } from '@/contexts/ClockContext';
 import { usePalpites } from '@/contexts/PalpitesContext';
 import { daysUntil, formatRange, getNextGp, isLocked } from '@/data/f1';
 import { useAccent } from '@/hooks/useAccent';
 import { useGoldenChips } from '@/hooks/useGoldenChips';
 import { useRanking } from '@/hooks/useRanking';
 import { CircuitImage } from '@/components/CircuitImage';
+import { DemoBanner } from '@/components/DemoBanner';
 import { Flag } from '@/components/Flag';
 import { Icon } from '@/components/Icon';
 
@@ -23,6 +25,7 @@ export default function HomeScreen() {
   const { user } = useAuth();
   const { accent, team } = useAccent();
   const { palpites, results, loading, error, reload } = usePalpites();
+  const { now, demoDate } = useClock();
   const ranking = useRanking();
   const golden = useGoldenChips();
   const [refreshing, setRefreshing] = useState(false);
@@ -35,13 +38,14 @@ export default function HomeScreen() {
     );
   }
 
-  const next = getNextGp();
+  const today = now();
+  const next = getNextGp(today);
   const mine = palpites.filter((p) => p.userId === user?.id);
   const myPalpite = next ? mine.find((p) => p.round === next.round) : undefined;
   const myRow = ranking.find((r) => r.user.id === user?.id);
   const position = ranking.findIndex((r) => r.user.id === user?.id) + 1;
-  const locked = next ? isLocked(next) || !!results[next.round] : false;
-  const days = next ? daysUntil(next) : 0;
+  const locked = next ? isLocked(next, today) || !!results[next.round] : false;
+  const days = next ? daysUntil(next, today) : 0;
 
   async function onRefresh() {
     setRefreshing(true);
@@ -60,6 +64,7 @@ export default function HomeScreen() {
           {team ? `Escuderia ${team.name} · ` : ''}Temporada 2027 · 24 GPs · 10 Sprints
         </Text>
 
+        {demoDate ? <DemoBanner date={demoDate} /> : null}
         {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
         {next ? (

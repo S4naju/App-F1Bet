@@ -6,6 +6,7 @@ export const KEYS = {
   palpites: 'f1:palpites',
   results: 'f1:results',
   seeded: 'f1:seeded',
+  demoDate: 'f1:demoDate',
 };
 
 export async function getJSON<T>(key: string, fallback: T): Promise<T> {

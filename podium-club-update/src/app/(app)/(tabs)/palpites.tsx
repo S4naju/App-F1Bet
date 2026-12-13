@@ -8,6 +8,7 @@ import { PodiumView } from '@/components/PodiumView';
 import { Screen } from '@/components/Screen';
 import { colors, radius } from '@/constants/theme';
 import { useAuth } from '@/contexts/AuthContext';
+import { useClock } from '@/contexts/ClockContext';
 import { usePalpites } from '@/contexts/PalpitesContext';
 import { getDriver, getGp, isLocked } from '@/data/f1';
 import { useAccent } from '@/hooks/useAccent';
@@ -24,6 +25,7 @@ export default function MyPalpitesScreen() {
   const { user } = useAuth();
   const { accent } = useAccent();
   const { palpites, results, loading, error, reload, removePalpite } = usePalpites();
+  const { now } = useClock();
   const [refreshing, setRefreshing] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -106,7 +108,7 @@ export default function MyPalpitesScreen() {
           const gp = getGp(item.round);
           const result = results[item.round];
           const score = result ? scorePalpite(item, result) : undefined;
-          const locked = (gp ? isLocked(gp) : false) || !!result;
+          const locked = (gp ? isLocked(gp, now()) : false) || !!result;
           const golden = item.confidence === 3;
           return (
             <View style={styles.card}>

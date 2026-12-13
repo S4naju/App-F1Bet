@@ -4,6 +4,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
+import { DemoModeCard } from '@/components/DemoModeCard';
 import { Screen } from '@/components/Screen';
 import { TeamPicker } from '@/components/TeamPicker';
 import { colors, radius } from '@/constants/theme';
@@ -119,6 +120,8 @@ export default function ProfileScreen() {
         </View>
 
         <TeamPicker value={user.favoriteTeamId ?? 'ferrari'} onChange={setFavoriteTeam} />
+
+        <DemoModeCard />
 
         <View style={styles.actions}>
           <Button title="Alterar foto" icon="photo-camera" variant="secondary" onPress={changePhoto} loading={busy} />

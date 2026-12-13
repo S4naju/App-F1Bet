@@ -23,3 +23,7 @@ export function normalizeText(text: string): string {
 export function warning() {
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
 }
+/** "qui., 11 de mar. de 2027" */
+export function formatLongDate(date: Date): string {
+  return date.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+}

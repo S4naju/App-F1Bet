@@ -13,16 +13,6 @@ O **Podium Club** resolve isso: cada participante registra seu palpite no app, e
 
 ---
 
-### Visualização do App
-
-A versão web do aplicativo está publicada no GitHub Pages e pode ser acessada de qualquer rede, sem precisar rodar nada:
-
-🔗 **https://s4naju.github.io/AppPodiumClub/**
-
-> Na versão web, a vibração (expo-haptics) não funciona e a câmera é substituída pela escolha de arquivo. Para a experiência completa, rode o app no celular pelo Expo Go, seguindo o passo a passo abaixo.
-
----
-
 ### Funcionalidades:
 
 - **Palpite por GP:** pole, pódio, volta rápida, Piloto do Dia e Sprint. Criar, editar e excluir até o GP começar.
@@ -55,15 +45,21 @@ A versão web do aplicativo está publicada no GitHub Pages e pode ser acessada 
 
 ---
 
+### Visualização do App:
+
+A versão web do aplicativo está publicada no GitHub Pages e pode ser acessada de qualquer rede, sem precisar rodar nada:
+
+🔗 **https://s4naju.github.io/AppPodiumClub/**
+
+> Na versão web, a vibração (expo-haptics) não funciona e a câmera é substituída pela escolha de arquivo. Para a experiência completa, rode o app no celular pelo Expo Go, seguindo o passo a passo abaixo.
+
+---
+
 ### Como rodar o projeto:
 
-<<<<<<< HEAD
-Pré-requisitos: **Node.js 20+** no computador e o app **Expo Go** no celular.
-=======
 **Pré-requisitos:**
 - Node.js (versão LTS) instalado no computador
 - Aplicativo **Expo Go** no celular (Play Store ou App Store)
->>>>>>> 4380ed7c89706117a6d7937cbf5090cfe09e3ed7
 
 **Passo a passo:**
 1. Baixe ou clone este repositório e abra a pasta que tem o `package.json`
@@ -71,23 +67,13 @@ Pré-requisitos: **Node.js 20+** no computador e o app **Expo Go** no celular.
 3. Rode `npx expo start`
 4. Escaneie o QR code com o Expo Go (Android) ou com a câmera (iPhone)
 
-<<<<<<< HEAD
-Depois, escaneie o QR code com o Expo Go (Android) ou com a câmera (iPhone). O celular e o computador precisam estar na mesma rede Wi-Fi.
-
-Para acessar de **qualquer rede**, use o modo túnel:
-
-```bash
-npx expo start --tunnel
-```
-=======
-O computador e o celular precisam estar na mesma rede Wi-Fi. Se não conectar, use `npx expo start --tunnel`.
+O computador e o celular precisam estar na mesma rede Wi-Fi. Para acessar de qualquer rede, use `npx expo start --tunnel`.
 
 > No Windows, se o PowerShell bloquear o npm, rode antes `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
->>>>>>> 4380ed7c89706117a6d7937cbf5090cfe09e3ed7
 
 ---
 
-### Credenciais de teste
+### Credenciais de teste:
 
 | E-mail | Senha |
 | --- | --- |
@@ -97,13 +83,13 @@ Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.co
 
 ---
 
-### Capturas de tela
+### Capturas de tela:
 
-(MANTENHA AQUI A SUA TABELA DE PRINTS ATUAL)
+(COLE AQUI A SUA TABELA DE PRINTS)
 
 ---
 
-### Observações
+### Observações:
 
 Os dados ficam salvos no próprio aparelho. Como próximo passo, a ideia é usar um banco online (como o Supabase) para o bolão funcionar entre vários celulares.
 

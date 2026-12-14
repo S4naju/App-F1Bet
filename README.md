@@ -72,7 +72,7 @@ Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.co
 
 | Login | Início | Palpite | Ranking |
 | --- | --- | --- | --- |
-| ![login](docs/screenshots/login.png) | ![inicio](docs/screenshots/inicio.png) | ![palpite](docs/screenshots/palpite.png) | ![ranking](docs/screenshots/ranking.png) |
+| ![login](docs/prints/login.png) | ![inicio](docs/prints/inicio.png) | ![palpite](docs/prints/palpite.png) | ![ranking](docs/prints/ranking.png) |
 
 ---
 

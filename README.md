@@ -80,8 +80,6 @@ Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.co
 
 Os dados ficam salvos no próprio aparelho. Como próximo passo, a ideia é usar um banco online (como o Supabase) para o bolão funcionar entre vários celulares.
 
-O desenvolvimento foi realizado em dupla, com a participação de **Guilherme Alves** na criação do aplicativo.
-
 ---
 
 ### Autora:

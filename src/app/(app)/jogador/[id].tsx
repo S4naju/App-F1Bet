@@ -11,7 +11,7 @@ import { usePalpites } from '@/contexts/PalpitesContext';
 import { getGp, getTeam } from '@/data/f1';
 import { useRanking } from '@/hooks/useRanking';
 
-/** Perfil de um participante do bolão com todos os palpites dele (aberto pelo Ranking). */
+// perfil de um participante do bolão cm todos os palpites dele (aberto pelo Ranking)
 export default function PlayerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();

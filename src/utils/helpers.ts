@@ -6,7 +6,7 @@ export function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
 }
 
-// Haptics não existe na web: qualquer falha é ignorada para não quebrar o fluxo.
+// haptics n existe na web: qualquer falha e ignorada para não quebrar o fluxo
 export function tap() {
   Haptics.selectionAsync().catch(() => {});
 }
@@ -16,14 +16,14 @@ export function success() {
 export function impact() {
   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
 }
-/** Minúsculas e sem acento: "Pérez" casa com "perez" na busca. */
+// minusculas e sem acento: "Pérez" casa com "perez" na busca
 export function normalizeText(text: string): string {
   return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 export function warning() {
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
 }
-/** "qui., 11 de mar. de 2027" */
+// qui. 11 de mar. de 2027
 export function formatLongDate(date: Date): string {
   return date.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
 }

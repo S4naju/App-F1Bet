@@ -12,7 +12,7 @@ export const SCORING = {
   multiplier: { 1: 1, 2: 1.5, 3: 2 } as Record<Confidence, number>,
   highConfidencePenalty: 3,
   highConfidenceThreshold: 5,
-  /** Confiança Alta (×2) é a "Ficha Dourada": limitada por temporada. */
+  // confiança alta (×2) é a ficha dourada: limitada por temporada
   maxGoldenChips: 3,
 };
 

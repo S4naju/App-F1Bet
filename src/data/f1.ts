@@ -1,12 +1,12 @@
 import { Driver, GrandPrix, Team } from '@/types';
 
 export const TEAMS: Team[] = [
-  { id: 'mclaren', name: 'McLaren', color: '#FF8000' },
-  { id: 'mercedes', name: 'Mercedes', color: '#27F4D2' },
-  { id: 'redbull', name: 'Red Bull', color: '#3671C6' },
-  { id: 'ferrari', name: 'Ferrari', color: '#E8002D' },
+  { id: 'mclaren', name: 'McLaren', color: '#ff8000' },
+  { id: 'mercedes', name: 'Mercedes', color: '#27f4d2' },
+  { id: 'redbull', name: 'Red Bull', color: '#3671c6' },
+  { id: 'ferrari', name: 'Ferrari', color: '#e8002d' },
   { id: 'williams', name: 'Williams', color: '#64C4FF' },
-  { id: 'racingbulls', name: 'Racing Bulls', color: '#6692FF' },
+  { id: 'racingbulls', name: 'Racing Bulls', color: '#6692ff' },
   { id: 'astonmartin', name: 'Aston Martin', color: '#229971' },
   { id: 'haas', name: 'Haas', color: '#B6BABD' },
   { id: 'audi', name: 'Audi', color: '#F50537' },

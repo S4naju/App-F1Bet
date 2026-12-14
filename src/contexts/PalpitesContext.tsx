@@ -47,7 +47,7 @@ export function PalpitesProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Recarrega sempre que o usuário muda (login, logout, troca de avatar).
+  // recarrega sempre q o usuário muda (login, logout, troca de avatar)
   useEffect(() => {
     if (!user) {
       setPalpites([]);

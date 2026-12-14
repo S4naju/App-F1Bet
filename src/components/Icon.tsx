@@ -3,11 +3,7 @@ import { ComponentProps } from 'react';
 
 import { colors } from '@/constants/theme';
 
-/**
- * Ícones do Google (Material Icons), via @expo/vector-icons.
- * Catálogo para escolher nomes: https://fonts.google.com/icons
- * (nome com "_" vira "-", ex.: "emoji_events" -> "emoji-events").
- */
+/* icons do google */
 export type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
 type Props = { name: IconName; size?: number; color?: string };

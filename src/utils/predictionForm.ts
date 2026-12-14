@@ -82,7 +82,7 @@ export function fromFields(f: PredictionFields): FormValues {
 
 const shuffled = () => DRIVERS.map((d) => d.id).sort(() => Math.random() - 0.5);
 
-/** Resultado aleatório para demonstração (pole costuma ser de quem vai ao pódio). */
+// resultado aleatório p demonstração (pole costuma ser de qm vai ao pódio)
 export function randomValues(sprint: boolean): FormValues {
   const gp = shuffled();
   const sp = shuffled();

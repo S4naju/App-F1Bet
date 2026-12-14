@@ -8,10 +8,8 @@ import { GrandPrix } from '@/types';
 import { confirmAction } from '@/utils/confirm';
 import { success, warning } from '@/utils/helpers';
 
-/**
- * Remove o resultado oficial de um GP (com confirmação). Os pontos saem do ranking.
- * No modo demonstração a data volta para a véspera do GP, reabrindo os palpites.
- */
+// remove o resultado oficial de um GP (com confirmação). os pontos saem do ranking
+// no modo demonstração a data volta p a véspera do GP, reabrindo os palpites
 export function useRemoveResult(gp: GrandPrix | undefined, onRemoved?: () => void) {
   const { removeResult } = usePalpites();
   const { demoDate, setDemoDate } = useClock();

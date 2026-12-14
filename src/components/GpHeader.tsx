@@ -6,7 +6,7 @@ import { colors } from '@/constants/theme';
 import { formatRange } from '@/data/f1';
 import { GrandPrix } from '@/types';
 
-/** Topo das telas do GP: bandeira, nome, datas e traçado do circuito. */
+/** topo das telas do GP: bandeira, nome, datas e traçado do circuito */
 export function GpHeader({ gp }: { gp: GrandPrix }) {
   return (
     <View style={{ marginBottom: 12 }}>

@@ -29,9 +29,9 @@ function SectionTitle({ icon, title, subtitle }: { icon: IconName; title: string
   );
 }
 
-/** Campos compartilhados entre o palpite e o resultado oficial. */
+/** campos compartilhados entre o palpite e o resultado oficial */
 export function PredictionForm({ values, errors, sprint, disabled, onChange }: Props) {
-  // Escolher um piloto que já está no pódio troca as posições dos dois.
+  // escolher um piloto que já está no pódio troca as posições dos dois
   function setPodium(slots: PodiumKey[], slot: PodiumKey, driverId: string) {
     const patch: Partial<FormValues> = { [slot]: driverId };
     const other = slots.find((s) => s !== slot && values[s] === driverId);

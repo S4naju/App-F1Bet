@@ -12,10 +12,7 @@ import { dayAfter, eveOf } from '@/services/demoClock';
 import { formatLongDate, success, warning } from '@/utils/helpers';
 import { randomValues, toFields } from '@/utils/predictionForm';
 
-/**
- * Painel do modo demonstração (Perfil). Liga uma data simulada na véspera do
- * próximo GP e permite "correr" o GP para mostrar a apuração e o ranking ao vivo.
- */
+
 export function DemoModeCard() {
   const router = useRouter();
   const { accent } = useAccent();

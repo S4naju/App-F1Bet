@@ -1,4 +1,3 @@
-/** Escolhe texto preto ou branco conforme o brilho da cor de fundo. */
 export function readableOn(hex: string): string {
   const h = hex.replace('#', '');
   const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;

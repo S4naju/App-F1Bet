@@ -14,7 +14,7 @@ type Props = {
   width?: number;
 };
 
-/** Cartão do calendário no estilo do site da Fórmula 1 (fundo preto, traçado do circuito em branco). */
+/** cartão do calendário no estilo do site da F1 (fundo preto, traçado do circuito em branco) */
 export function GpCard({ gp, status, onPress, width }: Props) {
   return (
     <Pressable

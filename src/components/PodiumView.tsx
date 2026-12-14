@@ -7,7 +7,7 @@ const lastName = (name: string) => name.split(' ').slice(-1)[0];
 
 type Props = { podium: [string, string, string]; title?: string };
 
-/** Pódio no formato real: 2º - 1º - 3º, com a cor da equipe de cada piloto. */
+/** pódio no formato real: 1 2 3, com a cor da equipe de cada piloto */
 export function PodiumView({ podium, title }: Props) {
   const order = [1, 0, 2];
   return (

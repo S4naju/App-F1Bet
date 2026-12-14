@@ -1,12 +1,4 @@
-// Gera src/data/circuitImages.ts a partir das imagens em assets/circuits/.
-// Uso: node scripts/generate-circuits.js
-//
-// Nomes de arquivo esperados (extensões: png, jpg, jpeg, webp):
-//   bahrein, arabia-saudita, australia, japao, china, miami, canada, monaco,
-//   portugal, gra-bretanha, austria, belgica, hungria, italia, espanha,
-//   azerbaijao, turquia, singapura, estados-unidos, mexico, brasil,
-//   las-vegas, catar, abu-dhabi
-// Opcional: <slug>-line.png (traçado branco com fundo transparente).
+
 const fs = require('fs');
 const path = require('path');
 

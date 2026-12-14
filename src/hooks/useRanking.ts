@@ -7,11 +7,11 @@ import { SessionUser } from '@/types';
 export type RankingRow = {
   user: SessionUser;
   points: number;
-  scored: number; // palpites já apurados
+  scored: number; // palpites ja apurados
   total: number; // palpites feitos
 };
 
-/** Soma os pontos de cada participante nos GPs que já têm resultado oficial. */
+// soma os pontos de cada participante nos GPs que já tem resultado oficial
 export function useRanking(): RankingRow[] {
   const { users, palpites, results } = usePalpites();
 

@@ -25,6 +25,7 @@ export default function ProfileScreen() {
   const golden = useGoldenChips();
   const [busy, setBusy] = useState(false);
 
+  // usar a camera ou galeria
   async function pick(source: 'camera' | 'library') {
     try {
       setBusy(true);
@@ -58,7 +59,7 @@ export default function ProfileScreen() {
       setBusy(false);
     }
   }
-
+  
   function changePhoto() {
     Alert.alert('Foto de perfil', 'De onde você quer pegar a foto?', [
       { text: 'Câmera', onPress: () => pick('camera') },

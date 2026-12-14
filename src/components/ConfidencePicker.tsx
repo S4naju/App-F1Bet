@@ -12,7 +12,7 @@ type Props = {
   value: Confidence;
   onChange: (c: Confidence) => void;
   disabled?: boolean;
-  /** Fichas Douradas ainda disponíveis (não conta o palpite sendo editado). */
+  /** fichas douradas ainda disponíveis (nao conta o palpite sendo editado) */
   goldenLeft: number;
 };
 

@@ -4,7 +4,7 @@ import { Loading } from '@/components/Feedback';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/contexts/AuthContext';
 
-// Proteção de rotas: sem sessão, nenhuma tela interna é acessível.
+// proteção de rotas: sem sessão, nenhuma tela interna é acessível
 export default function AppLayout() {
   const { user, loading } = useAuth();
   if (loading) return <Loading />;

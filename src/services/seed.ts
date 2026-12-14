@@ -16,7 +16,6 @@ type SeedPalpite = Omit<Palpite, 'id' | 'createdAt' | 'updatedAt'>;
 
 const SEED_PREFIX = 'seed_';
 
-/** Palpites de exemplo dos amigos (etapas 1 e 2). A etapa 1 tem Sprint. */
 function buildSeedPalpites(): Palpite[] {
   const base: SeedPalpite[] = [
     {
@@ -48,11 +47,11 @@ function buildSeedPalpites(): Palpite[] {
   return base.map((p, i) => ({ ...p, id: `${SEED_PREFIX}${i}`, createdAt: now, updatedAt: now }));
 }
 
-/** Cria usuários de demonstração (amigos do bolão) na primeira execução. */
+// cria usuarios de demonstração na primeira execução.
 export async function ensureSeed(): Promise<void> {
   const seeded = await getJSON<boolean>(KEYS.seeded, false);
   if (seeded) {
-    // Migração 1: contas criadas antes da "escuderia favorita" ganham um valor padrão.
+    // migração 1: contas criadas antes da "escuderia favorita" ganham um valor padrão
     const current = await getJSON<User[]>(KEYS.users, []);
     if (current.some((u) => !u.favoriteTeamId)) {
       await setJSON(
@@ -60,8 +59,8 @@ export async function ensureSeed(): Promise<void> {
         current.map((u) => (u.favoriteTeamId ? u : { ...u, favoriteTeamId: DEMO_TEAMS[u.id] ?? 'ferrari' })),
       );
     }
-    // Migração 2: palpites de exemplo antigos da Sprint (sem pole/pódio da Sprint) são recriados.
-    // Palpites feitos pelo usuário não são tocados.
+    // migração 2: palpites de exemplo antigos da Sprint (sem pole/pódio da Sprint) são recriados
+    // palpites feitos pelo usuário n são tocados
     const all = await getJSON<Palpite[]>(KEYS.palpites, []);
     const outdated = all.some((p) => p.id.startsWith(SEED_PREFIX) && p.round === 1 && !p.sprintPodium);
     if (outdated) {
@@ -84,7 +83,7 @@ export async function ensureSeed(): Promise<void> {
   await setJSON(KEYS.seeded, true);
 }
 
-/** Apaga tudo e recria os dados de demonstração. */
+// apaga tudo e recria os dados de demonstração
 export async function resetDemo(): Promise<void> {
   await removeKeys([KEYS.users, KEYS.session, KEYS.palpites, KEYS.results, KEYS.seeded]);
   await ensureSeed();

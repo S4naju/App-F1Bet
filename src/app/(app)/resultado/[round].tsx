@@ -23,7 +23,7 @@ import {
 } from '@/utils/predictionForm';
 import { GpHeader } from '@/components/GpHeader';
 
-/** Apuração do GP: lançar o resultado oficial recalcula o ranking de todos. */
+// apuração do GP: lançar o resultado oficial recalcula o ranking de todos
 export default function ResultScreen() {
   const { round } = useLocalSearchParams<{ round: string }>();
   const router = useRouter();
@@ -52,7 +52,7 @@ export default function ResultScreen() {
     );
   }
 
-  // Modo apresentação: preenche o resultado para mostrar a apuração ao vivo.
+  // modo apresentação: preenche o resultado p mostrar a apuração ao vivo
   function fillRandom() {
     if (!gp) return;
     setErrors({});

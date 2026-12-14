@@ -9,7 +9,7 @@ import { GrandPrix } from '@/types';
 
 type Props = { gp: GrandPrix; currentUserId: string };
 
-/** Palpites dos outros participantes do bolão para um GP. */
+/** palpites dos outros participantes do bolao para um GP */
 export function OthersPalpites({ gp, currentUserId }: Props) {
   const { palpites, users, results } = usePalpites();
   const others = palpites.filter((p) => p.round === gp.round && p.userId !== currentUserId);

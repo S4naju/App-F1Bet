@@ -3,9 +3,9 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 import { loadDemoDate, saveDemoDate } from '@/services/demoClock';
 
 type ClockState = {
-  /** Data simulada do modo demonstração, ou null quando ele está desligado. */
+  /** data simulada do modo demonstração, ou null quando ele está desligado */
   demoDate: Date | null;
-  /** "Agora" para as regras do app: a data simulada ou a data real do aparelho. */
+  /** "qgora" p as regras do app: a data simulada ou a data real do aparelho.*/
   now: () => Date;
   setDemoDate: (date: Date | null) => Promise<void>;
 };

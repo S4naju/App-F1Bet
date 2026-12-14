@@ -8,7 +8,7 @@ export type GrandPrix = {
   raceTitle: string; // nome oficial da corrida (formula1.com)
   country: string;
   circuit: string;
-  flag: string; // emoji (reserva caso a imagem da bandeira não carregue)
+  flag: string; // emoji (reserva caso a imagem da bandeira n carregue)
   code: string; // código ISO do país (bandeira)
   slug: string; // nome do arquivo da imagem do circuito
   start: string; // ISO yyyy-mm-dd (sexta)
@@ -19,13 +19,13 @@ export type GrandPrix = {
 
 export type Confidence = 1 | 2 | 3;
 
-/** Campos que existem tanto no palpite quanto no resultado oficial. */
+// campos q existem tanto no palpite quanto no resultado oficial
 export type PredictionFields = {
   pole: string;
   podium: [string, string, string];
   fastestLap: string;
   driverOfDay: string;
-  /** Só em fim de semana de Sprint: pole do Sprint Qualifying e top 3 da Sprint. */
+  // só em fim de semana de sprint: pole do sprint qualifying e top 3 da aprint
   sprintPole?: string;
   sprintPodium?: [string, string, string];
 };

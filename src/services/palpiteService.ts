@@ -4,14 +4,11 @@ import { getJSON, KEYS, setJSON } from './storage';
 
 export type PalpiteInput = PredictionFields & { round: number; confidence: Confidence };
 
-// ---------- CRUD de palpites ----------
-
-/** READ */
 export async function listPalpites(): Promise<Palpite[]> {
   return getJSON<Palpite[]>(KEYS.palpites, []);
 }
 
-/** CREATE (um palpite por usuário por GP) */
+// cria um palpite por usuário por GP
 export async function createPalpite(userId: string, input: PalpiteInput): Promise<Palpite> {
   await delay(250);
   const all = await listPalpites();
@@ -24,7 +21,7 @@ export async function createPalpite(userId: string, input: PalpiteInput): Promis
   return palpite;
 }
 
-/** UPDATE */
+// atyualiza palpite
 export async function updatePalpite(id: string, input: PalpiteInput): Promise<Palpite> {
   await delay(250);
   const all = await listPalpites();
@@ -38,7 +35,7 @@ export async function updatePalpite(id: string, input: PalpiteInput): Promise<Pa
   return updated;
 }
 
-/** DELETE */
+// apaga palpite
 export async function deletePalpite(id: string): Promise<void> {
   await delay(250);
   const all = await listPalpites();
@@ -48,8 +45,7 @@ export async function deletePalpite(id: string): Promise<void> {
   );
 }
 
-// ---------- Resultados oficiais (apuração) ----------
-
+// resultados oficiais
 export async function listResults(): Promise<Record<number, OfficialResult>> {
   return getJSON<Record<number, OfficialResult>>(KEYS.results, {});
 }

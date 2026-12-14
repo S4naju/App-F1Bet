@@ -2,11 +2,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { usePalpites } from '@/contexts/PalpitesContext';
 import { SCORING } from '@/services/scoring';
 
-/**
- * Ficha Dourada = palpite com confiança Alta (×2).
- * Cada participante só pode usar poucas por temporada.
- * `excludePalpiteId` ignora o palpite que está sendo editado.
- */
+// ficha dourada (×2): só 3 por temporada. menos de 5 pontos com ela = −3 pontos
 export function useGoldenChips(excludePalpiteId?: string) {
   const { user } = useAuth();
   const { palpites } = usePalpites();

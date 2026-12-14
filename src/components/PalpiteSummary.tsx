@@ -10,7 +10,7 @@ const code = (id?: string) => (id ? getDriver(id)?.code ?? '---' : '---');
 
 type Props = { palpite: Palpite; result?: OfficialResult };
 
-/** Resumo somente leitura de um palpite: confiança, pódios, voltas e pontos (se apurado). */
+/** resumo somente leitura de um palpite: confiança, pódios, voltas e pontos (se apurado) */
 export function PalpiteSummary({ palpite: p, result }: Props) {
   const score = result ? scorePalpite(p, result) : undefined;
   const golden = p.confidence === 3;

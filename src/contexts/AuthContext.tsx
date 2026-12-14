@@ -21,7 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Ao abrir o app: cria dados demo (1ª vez) e restaura a sessão salva.
+  // qo abrir o app: cria dados demo (primeira vez) e restaura a sessão salva
   useEffect(() => {
     let alive = true;
     (async () => {

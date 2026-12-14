@@ -6,7 +6,7 @@ import { tap } from '@/utils/helpers';
 
 type Props = { value: string; onChange: (teamId: string) => void; label?: string };
 
-/** Escolha da escuderia favorita: define a cor de destaque do app. */
+/** escolha da escuderia fav: define a cor de destaque do app */
 export function TeamPicker({ value, onChange, label = 'Escuderia favorita' }: Props) {
   return (
     <View style={styles.wrapper}>

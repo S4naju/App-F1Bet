@@ -4,7 +4,7 @@ import { CIRCUIT_IMAGES, CIRCUIT_LINES } from '@/data/circuitImages';
 
 type Props = { slug: string; style?: ViewStyle; variant?: 'map' | 'line' };
 
-/** Traçado do circuito (fundo branco para destacar no tema escuro). Não renderiza se não houver imagem. */
+/** traçado do circuito (fundo branco para destacar no tema escuro). nao renderiza se não houver imagem. */
 export function CircuitImage({ slug, style, variant = 'map' }: Props) {
   if (variant === 'line') {
     const line = CIRCUIT_LINES[slug];

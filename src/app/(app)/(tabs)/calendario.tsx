@@ -30,7 +30,7 @@ export default function CalendarScreen() {
   const { now } = useClock();
   const [filter, setFilter] = useState<Filter>('all');
 
-  // Grade responsiva: 1 coluna no celular, 2 em tablet, 3 em telas largas (como no site da F1)
+  // grade responsiva: 1 coluna no celular, 2 em tablet, 3 em telas largas (como no site da F1)
   const { width: screenW } = useWindowDimensions();
   const cols = screenW >= 900 ? 3 : screenW >= 600 ? 2 : 1;
   const GAP = 12;

@@ -4,7 +4,7 @@ import { Icon } from '@/components/Icon';
 import { colors, radius } from '@/constants/theme';
 import { formatLongDate } from '@/utils/helpers';
 
-/** Aviso de que o app está usando uma data simulada (modo demonstração). */
+/** aviso de q o app está usando uma data simulada (modo demonstração) */
 export function DemoBanner({ date }: { date: Date }) {
   return (
     <View style={styles.banner}>

@@ -52,7 +52,7 @@ export default function GpScreen() {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  // Preenche o formulário quando já existe palpite (modo edição).
+  // preenche o formulário quando já existe palpite (modo edição)
   useEffect(() => {
     if (existing) {
       setValues(fromFields(existing));

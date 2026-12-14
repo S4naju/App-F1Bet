@@ -13,12 +13,22 @@ O **Podium Club** resolve isso: cada participante registra seu palpite no app, e
 
 ---
 
+### Visualização do App
+
+A versão web do aplicativo pode ser acessada pelo navegador, de qualquer rede:
+
+🔗 **https://stunning-space-waddle-5pv564g9xgrc4rgv-8081.app.github.dev/login**
+
+> O link fica disponível enquanto o servidor estiver em execução. Na web, a vibração não funciona e a câmera vira escolha de arquivo. Para a experiência completa, rode o app no celular pelo Expo Go.
+
+---
+
 ### Funcionalidades:
 
 - **Palpite por GP:** pole, pódio, volta rápida, Piloto do Dia e Sprint. Criar, editar e excluir até o GP começar.
 - **Apuração automática:** com o resultado oficial, o app calcula os pontos e atualiza o ranking.
 - **Palpites do bolão:** veja o palpite de cada amigo na tela do GP ou tocando no nome dele no Ranking.
-- **Ficha Dourada:** confiança ×1, ×1,5 ou ×2, com só 3 fichas douradas (×2) por temporada.
+- **Ficha Dourada:** confiança ×1, ×1,5 ou ×2. Só 3 fichas douradas (×2) por temporada, e quem fizer menos de 5 pontos com ela perde 3.
 - **Recursos nativos:** foto de perfil pela câmera ou galeria e vibração ao escolher pilotos, salvar palpites e simular a corrida.
 - **Modo demonstração:** data simulada e botão "Simular corrida" para mostrar a apuração ao vivo fora da temporada.
 - **Login e sessão:** quem não fez login não entra no app, e a sessão continua ao fechar e abrir.
@@ -47,9 +57,13 @@ O **Podium Club** resolve isso: cada participante registra seu palpite no app, e
 
 ### Como rodar o projeto:
 
+<<<<<<< HEAD
+Pré-requisitos: **Node.js 20+** no computador e o app **Expo Go** no celular.
+=======
 **Pré-requisitos:**
 - Node.js (versão LTS) instalado no computador
 - Aplicativo **Expo Go** no celular (Play Store ou App Store)
+>>>>>>> 4380ed7c89706117a6d7937cbf5090cfe09e3ed7
 
 **Passo a passo:**
 1. Baixe ou clone este repositório e abra a pasta que tem o `package.json`
@@ -57,9 +71,19 @@ O **Podium Club** resolve isso: cada participante registra seu palpite no app, e
 3. Rode `npx expo start`
 4. Escaneie o QR code com o Expo Go (Android) ou com a câmera (iPhone)
 
+<<<<<<< HEAD
+Depois, escaneie o QR code com o Expo Go (Android) ou com a câmera (iPhone). O celular e o computador precisam estar na mesma rede Wi-Fi.
+
+Para acessar de **qualquer rede**, use o modo túnel:
+
+```bash
+npx expo start --tunnel
+```
+=======
 O computador e o celular precisam estar na mesma rede Wi-Fi. Se não conectar, use `npx expo start --tunnel`.
 
 > No Windows, se o PowerShell bloquear o npm, rode antes `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+>>>>>>> 4380ed7c89706117a6d7937cbf5090cfe09e3ed7
 
 ---
 
@@ -75,9 +99,7 @@ Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.co
 
 ### Capturas de tela
 
-| Login | Início | Palpite | Ranking |
-| --- | --- | --- | --- |
-| ![login](docs/prints/login.jpeg) | ![inicio](docs/prints/inicio.jpeg) | ![palpite](docs/prints/palpites.jpeg) | ![ranking](docs/prints/ranking.jpeg) |
+(MANTENHA AQUI A SUA TABELA DE PRINTS ATUAL)
 
 ---
 
@@ -90,6 +112,6 @@ Os dados ficam salvos no próprio aparelho. Como próximo passo, a ideia é usar
 ### Autora:
 **Ana Julia Sampaio Monteiro**
 
-Disciplina: **Programação IV** 
+Disciplina: **Programação IV**
 
 Instituto Federal do Rio de Janeiro – **Campus Niterói**

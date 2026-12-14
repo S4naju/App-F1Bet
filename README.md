@@ -15,11 +15,11 @@ O **Podium Club** resolve isso: cada participante registra seu palpite no app, e
 
 ### Visualização do App
 
-A versão web do aplicativo pode ser acessada pelo navegador, de qualquer rede:
+A versão web do aplicativo está publicada no GitHub Pages e pode ser acessada de qualquer rede, sem precisar rodar nada:
 
-🔗 **https://stunning-space-waddle-5pv564g9xgrc4rgv-8081.app.github.dev/login**
+🔗 **https://s4naju.github.io/AppPodiumClub/**
 
-> O link fica disponível enquanto o servidor estiver em execução. Na web, a vibração não funciona e a câmera vira escolha de arquivo. Para a experiência completa, rode o app no celular pelo Expo Go.
+> Na versão web, a vibração (expo-haptics) não funciona e a câmera é substituída pela escolha de arquivo. Para a experiência completa, rode o app no celular pelo Expo Go, seguindo o passo a passo abaixo.
 
 ---
 

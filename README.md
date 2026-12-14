@@ -87,11 +87,11 @@ Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.co
 
 | Login | Cadastro | Início | Calendário | Meus palpites |
 | :---: | :---: | :---: | :---: | :---: |
-| ![login](docs/prints/login.jpeg) | ![cadastro](docs/prints/cadastro.jpeg) | ![inicio](docs/prints/inicio.jpeg) | ![calendario](docs/prints/calendario.jpeg) | ![palpites](docs/prints/palpites.jpeg) |
+| <img src="docs/prints/login.jpeg" width="160"> | <img src="docs/prints/cadastro.jpeg" width="160"> | <img src="docs/prints/inicio.jpeg" width="160"> | <img src="docs/prints/calendario.jpeg" width="160"> | <img src="docs/prints/palpites.jpeg" width="160"> |
 
 | Pontuação do GP | Ranking | Regras de pontuação | Perfil | Perfil e logout |
 | :---: | :---: | :---: | :---: | :---: |
-| ![palpites2](docs/prints/palpites2.jpeg) | ![ranking](docs/prints/ranking.jpeg) | ![ranking2](docs/prints/ranking2.jpeg) | ![perfil](docs/prints/perfil.jpeg) | ![perfil2](docs/prints/perfil2.jpeg) |
+| <img src="docs/prints/palpites2.jpeg" width="160"> | <img src="docs/prints/ranking.jpeg" width="160"> | <img src="docs/prints/ranking2.jpeg" width="160"> | <img src="docs/prints/perfil.jpeg" width="160"> | <img src="docs/prints/perfil2.jpeg" width="160"> |
 
 ---
 

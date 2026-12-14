@@ -72,7 +72,7 @@ Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.co
 
 | Login | Início | Palpite | Ranking |
 | --- | --- | --- | --- |
-| ![login](docs/prints/login.png) | ![inicio](docs/prints/inicio.png) | ![palpite](docs/prints/palpite.png) | ![ranking](docs/prints/ranking.png) |
+| ![login](docs/prints/login.jpeg) | ![inicio](docs/prints/inicio.jpeg) | ![palpite](docs/prints/palpites.jpeg) | ![ranking](docs/prints/ranking.jpeg) |
 
 ---
 
@@ -80,13 +80,11 @@ Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.co
 
 Os dados ficam salvos no próprio aparelho. Como próximo passo, a ideia é usar um banco online (como o Supabase) para o bolão funcionar entre vários celulares.
 
-O desenvolvimento foi realizado em dupla, com a participação de **Guilherme Alves** na criação do aplicativo.
-
 ---
 
 ### Autora:
 **Ana Julia Sampaio Monteiro**
 
-Disciplina: **Programação IV** · Professor: **Francisco Soares Lima Filho**
+Disciplina: **Programação IV** 
 
 Instituto Federal do Rio de Janeiro – **Campus Niterói**

@@ -85,9 +85,14 @@ Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.co
 
 ### Capturas de tela:
 
-| Login | Início | Palpite | Ranking |
-| --- | --- | --- | --- |
-| ![login](docs/prints/login.jpeg) | ![inicio](docs/prints/inicio.jpeg) | ![palpite](docs/prints/palpites.jpeg) | ![ranking](docs/prints/ranking.jpeg) |
+| Login | Cadastro | Início | Calendário | Meus palpites |
+| :---: | :---: | :---: | :---: | :---: |
+| [login](docs/prints/login.jpeg) | [cadastro](docs/prints/cadastro.jpeg) | [inicio](docs/prints/inicio.jpeg) | [calendario](docs/prints/calendario.jpeg) | [palpites](docs/prints/palpites.jpeg) |
+
+| Pontuação do GP | Ranking | Regras de pontuação | Perfil | Perfil e logout |
+| :---: | :---: | :---: | :---: | :---: |
+| [palpites2](docs/prints/palpites2.jpeg) | [ranking](docs/prints/ranking.jpeg) | [ranking2](docs/prints/ranking2.jpeg) | [perfil](docs/prints/perfil.jpeg) | [perfil2](docs/prints/perfil2.jpeg) |
+
 ---
 
 ### Observações:

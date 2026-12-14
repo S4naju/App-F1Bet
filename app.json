@@ -41,7 +41,7 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true,
-      "baseUrl": "/App-F1Bet"
+      "baseUrl": "/AppPodiumClub"
     }
   }
 }

@@ -85,6 +85,6 @@ Os dados ficam salvos no próprio aparelho. Como próximo passo, a ideia é usar
 ### Autora:
 **Ana Julia Sampaio Monteiro**
 
-Disciplina: **Programação IV** · Professor: **Francisco Soares Lima Filho**
+Disciplina: **Programação IV** 
 
 Instituto Federal do Rio de Janeiro – **Campus Niterói**

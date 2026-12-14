@@ -1,4 +1,4 @@
-# 🏆 Podium Club
+# Podium Club
 
 **Podium Club** é um aplicativo mobile (React Native + Expo) para organizar **palpites entre amigos antes de cada GP de Fórmula 1**, sem depender de planilhas bagunçadas no WhatsApp.
 

@@ -45,16 +45,21 @@ O **Podium Club** resolve isso: cada participante registra seu palpite no app, e
 
 ---
 
-### Como rodar o projeto
+### Como rodar o projeto:
 
-Pré-requisitos: **Node.js 20+** e o app **Expo Go** no celular, na mesma rede Wi-Fi do computador.
+**Pré-requisitos:**
+- Node.js (versão LTS) instalado no computador
+- Aplicativo **Expo Go** no celular (Play Store ou App Store)
 
-```bash
-npm install
-npx expo start
-```
+**Passo a passo:**
+1. Baixe ou clone este repositório e abra a pasta que tem o `package.json`
+2. Rode `npm install`
+3. Rode `npx expo start`
+4. Escaneie o QR code com o Expo Go (Android) ou com a câmera (iPhone)
 
-Depois, escaneie o QR code com o Expo Go.
+O computador e o celular precisam estar na mesma rede Wi-Fi. Se não conectar, use `npx expo start --tunnel`.
+
+> No Windows, se o PowerShell bloquear o npm, rode antes `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
 ---
 

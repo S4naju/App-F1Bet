@@ -1,135 +1,60 @@
 # Podium Club - Bolão de Palpites de Fórmula 1
 
 ### Sobre o projeto:
-Este projeto foi desenvolvido como parte da disciplina **Programação IV** no IFRJ - Niterói, com o objetivo de aplicar na prática os conceitos de desenvolvimento mobile com **React Native e Expo**, criando uma aplicação autoral funcional, responsiva e bem organizada.
+Este projeto foi desenvolvido como parte da disciplina **Programação IV** no IFRJ - Niterói, com o objetivo de aplicar na prática o desenvolvimento mobile com **React Native e Expo**.
 
-O **Podium Club** é um aplicativo para organizar **palpites entre amigos antes de cada GP de Fórmula 1**, sem depender de mensagens perdidas no grupo ou de planilhas bagunçadas. Cada participante registra seu palpite, o app apura os pontos automaticamente quando o resultado oficial é lançado e atualiza o ranking do bolão. O app usa a temporada **2027**: 24 GPs (10 com Sprint), 11 equipes e 22 pilotos.
+**Pergunta do projeto:** como organizar um bolão de F1 entre amigos sem planilha e sem confusão?
 
----
+- **Palpites espalhados:** os palpites vão por mensagem no grupo, se perdem e ninguém acha o palpite antigo.
+- **Planilha bagunçada:** alguém confere o resultado e soma os pontos na mão, o que dá erro, demora e gera discussão.
+- **Prazo esquecido:** são 24 GPs (10 com Sprint), e é fácil esquecer de palpitar antes do fim de semana começar.
 
-### Estrutura do sistema:
-
-O aplicativo foi organizado nas seguintes partes:
-
-1. **Usuários**  
-   Armazena as contas cadastradas no aparelho.
-   **Campos principais:**
-   - Nome
-   - E-mail
-   - Senha (guardada com hash SHA-256)
-   - Escuderia favorita
-   - Foto de perfil
-
-2. **Palpites** (entidade principal do CRUD)  
-   Registra o palpite de cada participante para um GP.
-   **Campos principais:**
-   - GP relacionado
-   - Pole position
-   - Pódio (1º, 2º e 3º)
-   - Volta mais rápida
-   - Piloto do Dia
-   - Pole e pódio da Sprint (nos fins de semana com Sprint)
-   - Nível de confiança (×1, ×1,5 ou ×2)
-
-3. **Resultados oficiais**  
-   Guarda o resultado de cada GP, usado para calcular os pontos.
-   **Campos principais:**
-   - GP relacionado
-   - Pole, pódio, volta mais rápida e Piloto do Dia
-   - Pole e pódio da Sprint
-
-4. **Dados da temporada**  
-   Calendário de 2027, equipes e pilotos, com bandeiras e traçado dos circuitos.
+O **Podium Club** resolve isso: cada participante registra seu palpite no app, e os pontos e o ranking são calculados automaticamente quando o resultado oficial é lançado.
 
 ---
 
 ### Funcionalidades:
 
-O sistema possui um CRUD completo de palpites, permitindo:
-
-- Fazer login (com validação dos campos e aviso de erro) e cadastrar novos usuários
-- Manter a sessão ativa ao fechar e reabrir o app
-- Bloquear as telas internas para quem não está logado e sair da conta pelo Perfil
-- Criar, listar, editar e excluir palpites até o GP começar
-- Calcular os pontos automaticamente e mostrar o ranking do bolão
-- Ver os palpites dos amigos na tela de cada GP ou tocando no nome deles no Ranking
-- Usar a **Ficha Dourada** (confiança ×2), limitada a 3 por temporada
-- Escolher uma escuderia favorita, que muda a cor do app
-- Tirar ou escolher uma foto de perfil (câmera ou galeria)
-- Sentir uma vibração ao escolher pilotos, salvar palpites e simular a corrida
-- Usar o **Modo demonstração**, que simula a data e a corrida para mostrar a apuração ao vivo
-
-**Pontuação:**
-
-| Acerto | Pontos |
-| --- | --- |
-| Pole position | 5 |
-| Pódio – posição exata | 5 (cada) |
-| Pódio – piloto no pódio, posição errada | 2 (cada) |
-| Volta mais rápida | 3 |
-| Piloto do Dia | 3 |
-| Pole da Sprint | 3 |
-| Pódio da Sprint – posição exata | 3 (cada) |
-| Pódio da Sprint – piloto no pódio, posição errada | 1 (cada) |
-
-O total é multiplicado pela confiança. Com a Ficha Dourada, quem faz menos de 5 pontos base perde 3 pontos.
+- **Palpite por GP:** pole, pódio, volta rápida, Piloto do Dia e Sprint. Criar, editar e excluir até o GP começar.
+- **Apuração automática:** com o resultado oficial, o app calcula os pontos e atualiza o ranking.
+- **Palpites do bolão:** veja o palpite de cada amigo na tela do GP ou tocando no nome dele no Ranking.
+- **Ficha Dourada:** confiança ×1, ×1,5 ou ×2, com só 3 fichas douradas (×2) por temporada.
+- **Recursos nativos:** foto de perfil pela câmera ou galeria e vibração ao escolher pilotos, salvar palpites e simular a corrida.
+- **Modo demonstração:** data simulada e botão "Simular corrida" para mostrar a apuração ao vivo fora da temporada.
+- **Login e sessão:** quem não fez login não entra no app, e a sessão continua ao fechar e abrir.
 
 ---
 
 ### Tecnologias utilizadas:
 
-**Mobile:**
-- React Native
-- Expo (SDK 58)
-- TypeScript
-- Expo Router (navegação por arquivos, com Stack e Tabs)
-
-**Dados e estado:**
-- Context API (`AuthContext`, `PalpitesContext`, `ClockContext`)
-- AsyncStorage (persistência local)
-- expo-crypto (hash das senhas)
-
-**Recursos nativos:**
-- expo-image-picker (foto de perfil pela câmera ou galeria)
-- expo-haptics (vibração)
-
-**Interface:**
-- react-native-safe-area-context
-- @expo/vector-icons (Material Icons)
-- FlatList e SectionList
+- **React Native + Expo (SDK 58):** para rodar em Android e iPhone
+- **TypeScript:** JavaScript que avisa os erros antes
+- **Expo Router:** navegação com Stack e Tabs
+- **Context API e AsyncStorage:** estado global e dados salvos no próprio celular
+- **expo-image-picker e expo-haptics:** câmera e vibração do celular
 
 ---
 
-### Estrutura de pastas:
+### Organização do código:
 
-O projeto contém as seguintes pastas dentro de `src/`:
-
-- `app/` - Telas e rotas (login, cadastro, abas e telas de detalhe)
-- `components/` - Componentes reutilizáveis (botões, campos, cartões, seletor de piloto)
-- `contexts/` - Estado global (sessão do usuário, palpites e data)
-- `services/` - Lógica do app (login, palpites, pontuação e armazenamento)
-- `hooks/` - Hooks próprios (`useRanking`, `useAccent`, `useGoldenChips`)
-- `data/` - Calendário, equipes e pilotos de 2027
-- `types/` - Tipos TypeScript
-- `utils/` - Funções auxiliares e validação de formulários
-- `constants/` - Cores e tema
+- `src/app/` - telas do aplicativo
+- `src/components/` - peças reutilizáveis (botão, seletor de piloto, menu…)
+- `src/contexts/` - dados que o app todo usa (como o login)
+- `src/services/` - a lógica (salvar os palpites e calcular os pontos)
+- `src/hooks/` - funções prontas, como a do ranking
 
 ---
 
 ### Como rodar o projeto
 
-Pré-requisitos: **Node.js 20+** e o app **Expo Go** instalado no celular, conectado na mesma rede Wi-Fi do computador.
+Pré-requisitos: **Node.js 20+** e o app **Expo Go** no celular, na mesma rede Wi-Fi do computador.
 
-1. Baixe este repositório
-2. Instale as dependências:
-   ```bash
-   npm install
-   ```
-3. Inicie o projeto:
-   ```bash
-   npx expo start
-   ```
-4. Escaneie o QR code com o Expo Go
+```bash
+npm install
+npx expo start
+```
+
+Depois, escaneie o QR code com o Expo Go.
 
 ---
 
@@ -139,7 +64,7 @@ Pré-requisitos: **Node.js 20+** e o app **Expo Go** instalado no celular, conec
 | --- | --- |
 | `aluno@f1.com` | `123456` |
 
-Amigos de exemplo (mesma senha): `ana@f1.com`, `bruno@f1.com` e `carla@f1.com`. Eles já têm palpites nas etapas 1 e 2.
+Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.com`, com a mesma senha.
 
 ---
 
@@ -147,15 +72,13 @@ Amigos de exemplo (mesma senha): `ana@f1.com`, `bruno@f1.com` e `carla@f1.com`. 
 
 | Login | Início | Palpite | Ranking |
 | --- | --- | --- | --- |
-| ![login](docs/screenshots/login.png) | ![inicio](docs/screenshots/inicio.png) | ![palpite](docs/screenshots/palpite.png) | ![ranking](docs/screenshots/ranking.png) |
+| ![login](docs/prints/login.png) | ![inicio](docs/prints/inicio.png) | ![palpite](docs/prints/palpite.png) | ![ranking](docs/prints/ranking.png) |
 
 ---
 
 ### Observações
 
-Os dados ficam salvos no próprio aparelho, então o ranking compara os usuários cadastrados no mesmo celular. Como próximo passo, a ideia é trocar o armazenamento local por um banco online (como Supabase ou Firebase), permitindo que o bolão funcione entre vários celulares.
-
-Como o calendário usado é o de 2027, o app tem um **Modo demonstração** no Perfil, que simula a véspera do próximo GP e permite lançar um resultado para mostrar a apuração e o ranking ao vivo.
+Os dados ficam salvos no próprio aparelho. Como próximo passo, a ideia é usar um banco online (como o Supabase) para o bolão funcionar entre vários celulares.
 
 O desenvolvimento foi realizado em dupla, com a participação de **Guilherme Alves** na criação do aplicativo.
 
@@ -164,8 +87,6 @@ O desenvolvimento foi realizado em dupla, com a participação de **Guilherme Al
 ### Autora:
 **Ana Julia Sampaio Monteiro**
 
-Disciplina: **Programação IV**
-
-Professor: **Francisco Soares Lima Filho**
+Disciplina: **Programação IV** · Professor: **Francisco Soares Lima Filho**
 
 Instituto Federal do Rio de Janeiro – **Campus Niterói**

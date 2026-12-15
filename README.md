@@ -18,7 +18,7 @@ O **Podium Club** resolve isso: cada participante registra seu palpite no app, e
 - **Palpite por GP:** pole, pódio, volta rápida, Piloto do Dia e Sprint. Criar, editar e excluir até o GP começar.
 - **Apuração automática:** com o resultado oficial, o app calcula os pontos e atualiza o ranking.
 - **Palpites do bolão:** veja o palpite de cada amigo na tela do GP ou tocando no nome dele no Ranking.
-- **Ficha Dourada:** confiança ×1, ×1,5 ou ×2, com só 3 fichas douradas (×2) por temporada.
+- **Ficha Dourada:** confiança ×1, ×1,5 ou ×2. Só 3 fichas douradas (×2) por temporada, e quem fizer menos de 5 pontos com ela perde 3.
 - **Recursos nativos:** foto de perfil pela câmera ou galeria e vibração ao escolher pilotos, salvar palpites e simular a corrida.
 - **Modo demonstração:** data simulada e botão "Simular corrida" para mostrar a apuração ao vivo fora da temporada.
 - **Login e sessão:** quem não fez login não entra no app, e a sessão continua ao fechar e abrir.
@@ -45,20 +45,35 @@ O **Podium Club** resolve isso: cada participante registra seu palpite no app, e
 
 ---
 
-### Como rodar o projeto
+### Visualização do App:
 
-Pré-requisitos: **Node.js 20+** e o app **Expo Go** no celular, na mesma rede Wi-Fi do computador.
+A versão web do aplicativo está publicada no GitHub Pages e pode ser acessada de qualquer rede, sem precisar rodar nada:
 
-```bash
-npm install
-npx expo start
-```
+🔗 **https://s4naju.github.io/AppPodiumClub/**
 
-Depois, escaneie o QR code com o Expo Go.
+> Na versão web, a vibração (expo-haptics) não funciona e a câmera é substituída pela escolha de arquivo. Para a experiência completa, rode o app no celular pelo Expo Go, seguindo o passo a passo abaixo.
 
 ---
 
-### Credenciais de teste
+### Como rodar o projeto:
+
+**Pré-requisitos:**
+- Node.js (versão LTS) instalado no computador
+- Aplicativo **Expo Go** no celular (Play Store ou App Store)
+
+**Passo a passo:**
+1. Baixe ou clone este repositório e abra a pasta que tem o `package.json`
+2. Rode `npm install`
+3. Rode `npx expo start`
+4. Escaneie o QR code com o Expo Go (Android) ou com a câmera (iPhone)
+
+O computador e o celular precisam estar na mesma rede Wi-Fi. Para acessar de qualquer rede, use `npx expo start --tunnel`.
+
+> No Windows, se o PowerShell bloquear o npm, rode antes `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+---
+
+### Credenciais de teste:
 
 | E-mail | Senha |
 | --- | --- |
@@ -68,15 +83,19 @@ Também existem os amigos de exemplo `ana@f1.com`, `bruno@f1.com` e `carla@f1.co
 
 ---
 
-### Capturas de tela
+### Capturas de tela:
 
-| Login | Início | Palpite | Ranking |
-| --- | --- | --- | --- |
-| ![login](docs/prints/login.jpeg) | ![inicio](docs/prints/inicio.jpeg) | ![palpite](docs/prints/palpites.jpeg) | ![ranking](docs/prints/ranking.jpeg) |
+| Login | Cadastro | Início | Calendário | Meus palpites |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/prints/login.jpeg" width="160"> | <img src="docs/prints/cadastro.jpeg" width="160"> | <img src="docs/prints/inicio.jpeg" width="160"> | <img src="docs/prints/calendario.jpeg" width="160"> | <img src="docs/prints/palpites.jpeg" width="160"> |
+
+| Pontuação do GP | Ranking | Regras de pontuação | Perfil | Perfil e logout |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/prints/palpites2.jpeg" width="160"> | <img src="docs/prints/ranking.jpeg" width="160"> | <img src="docs/prints/ranking2.jpeg" width="160"> | <img src="docs/prints/perfil.jpeg" width="160"> | <img src="docs/prints/perfil2.jpeg" width="160"> |
 
 ---
 
-### Observações
+### Observações:
 
 Os dados ficam salvos no próprio aparelho. Como próximo passo, a ideia é usar um banco online (como o Supabase) para o bolão funcionar entre vários celulares.
 
@@ -85,6 +104,6 @@ Os dados ficam salvos no próprio aparelho. Como próximo passo, a ideia é usar
 ### Autora:
 **Ana Julia Sampaio Monteiro**
 
-Disciplina: **Programação IV** 
+Disciplina: **Programação IV**
 
 Instituto Federal do Rio de Janeiro – **Campus Niterói**
